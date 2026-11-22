@@ -47,7 +47,7 @@ What the profile adds to the shell. Each one needs the tool in the second column
 | `cpath <file>` | | Copy the full path of a file or folder to the clipboard |
 | `cfg` | | Interactive settings screen (see [Changing settings from the shell](#changing-settings-from-the-shell)) |
 | `banner` | | Show the startup banner (PowerShell logo and system info) |
-| `audit` | | Report missing optional tools with install hints (see [Audit](#audit)) |
+| `audit` | | Report missing optional tools with install hints, check and update winget versions (see [Audit](#audit)) |
 
 Key bindings are listed under [Key bindings](#key-bindings).
 
@@ -118,6 +118,8 @@ To support a new tool, add an entry to `$ProfileToolSpecs` in `tools.ps1`.
 ### Audit
 
 Run `audit` (`Invoke-ProfileAudit`) to see which tools were found. Each missing tool is listed with what it does, an install command and its project page. It reports what the current shell saw at startup, so open a new shell after installing. `audit -PassThru` also returns the results as objects. It also warns when micro is installed but `EDITOR` is set to something else, with the command to change it permanently (the profile never changes your saved environment variables for you).
+
+`audit -CheckVersions` also asks winget (a single `winget list`) for the installed and latest version of each tool: up to date, an available update (`0.74.4 → 0.75.0`), or not checkable when the tool was not installed with winget (`winget` itself, or a tool from another installer). `audit -Update` does the same check, lists the `winget upgrade` commands it would run (a package shared by two tools, like Git for `git` and `file`, is updated once) and runs them after a Continue / Cancel prompt.
 
 ## Tool configs
 
