@@ -34,6 +34,7 @@ What the profile adds to the shell. Each one needs the tool in the second column
 | --- | --- | --- |
 | `dir` | eza | Compact long listing with icons |
 | `cat`, `type` | bat | Syntax-highlighted file view |
+| `head`, `tail` | bat | First or last lines of a file or piped input (`-n 20`; `tail -f` follows a file without highlighting) |
 | `clipcat` | bat | Copy a file's text to the clipboard, keeping the encoding |
 | `cd`, `cdi` | zoxide | `cd` jumps to the best match for a partial name; `cdi` picks from a list (needs fzf) |
 | `y` | yazi | File manager that changes to its last directory on quit |
@@ -163,7 +164,7 @@ Every tool is optional. A fragment that depends on one is skipped when it is not
 
 | Tool | What it does | Used for |
 | --- | --- | --- |
-| [bat](https://github.com/sharkdp/bat) | A `cat` clone with syntax highlighting and git integration | `cat`, `type` |
+| [bat](https://github.com/sharkdp/bat) | A `cat` clone with syntax highlighting and git integration | `cat`, `type`, `head`, `tail`, `clipcat` |
 | [Catppuccin](https://catppuccin.com) | A pastel color theme | Mocha theme for bat, fzf, ripgrep and micro |
 | [Claude Code](https://claude.com/claude-code) | Anthropic's coding agent | `tellme` (see [tellme](#tellme)), `cld` |
 | [delta](https://github.com/dandavison/delta) | A syntax-highlighting pager for git diffs | Git uses it for `git diff`, `show` and `log -p` when installed (see [Tool configs](#tool-configs)) |
